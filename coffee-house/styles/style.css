@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poetsen+One&display=swap");
+.text{
+	font-family: "inter";
+}
+.flex{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body {
+	background-color: #e1d4c9;
+	padding-top: 20px;
+	padding-left: 40px;
+	padding-right: 40px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 1440px;
+} 
+html{
+	height: 100%;
+	margin: 0;
+}
+.navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-bottom: 20px;
+}
+.nav-buttons {
+	display: flex;
+	justify-content: space-between;
+}
+.nav-link {
+	text-decoration: none;
+	color: #403f3d;
+	margin-left: 40px;
+	font-weight: 600;
+	font-style: normal;
+}
+.menu-link {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+}
+.preview-img{
+  position: relative;
+  margin-top: 20px;
+  border-radius: 60px;
+  width: 100%;
+}
+.Enjoy{
+  color: #b0907a;
+}
+.preview-text{
+  font-size: 72px;
+  color: white;
+  max-width: 550px;
+	/* padding-top:100px;
+	padding-left: 100px; */
+	padding-bottom: 40px;
+	color: #e1d4c9;
+	font-size: 72px;
+	font-weight: 500
+}
+.preview{
+	width: 100%;
+	height: 745px;
+	margin-bottom: 100px;
+	background-image: url(../assets/img-hero.svg);
+	border-radius: 40px;
+}
+.description{
+	display: block;
+	color: #e1d4c9;
+	font-size: 16px;
+	font-weight: 400;
+	width: 530px;
+	row-gap: 15px;
+}
+.preview-button{
+	width: 200px;
+	height: 64px;
+	border-radius: 32px;
+	border: 0;
+	margin-top: 40px;
+background-color: #e1d4c9;
+font-size: 16px;
+}
+
+.test{
+	padding-top: 100px;
+	padding-left: 100px;
+
+}
+.main-start{
+	font-size: 60px;
+}
+.Choose{
+	color: #403f3d;
+	font-weight: 500;
+}
+main{
+	flex-direction: column;
+}
