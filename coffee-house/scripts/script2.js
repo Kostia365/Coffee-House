@@ -1,17 +1,10 @@
-// ===== Вторая страница (menu): весь контент создаётся из JS =====
 document.addEventListener("DOMContentLoaded", () => {
-	// инициализируем бургер/шторку как на первой
 	initBurgerSheetOnlyTo1400();
 
-	// рендерим контент меню
 	renderMenuContent();
 });
 
-/* =========================
-   Контент страницы
-   ========================= */
 function renderMenuContent() {
-	// ищем <main id="page-root">, если нет — создаём перед footer
 	let root = document.getElementById("page-root");
 	if (!root) {
 		root = document.createElement("main");
@@ -21,12 +14,10 @@ function renderMenuContent() {
 	}
 	root.innerHTML = "";
 
-	// секция
 	const wrap = document.createElement("section");
 	wrap.className = "menu-wrap";
 	root.appendChild(wrap);
 
-	// шапка
 	wrap.insertAdjacentHTML(
 		"beforeend",
 		`
@@ -44,7 +35,6 @@ function renderMenuContent() {
   `
 	);
 
-	// сетка + Load more
 	wrap.insertAdjacentHTML(
 		"beforeend",
 		`
@@ -55,10 +45,8 @@ function renderMenuContent() {
   `
 	);
 
-	// модалка в конец body
 	ensureMenuModal();
 
-	// данные
 	const DATA = getMenuData();
 
 	const tabs = wrap.querySelector("#menu-tabs");
@@ -108,7 +96,6 @@ function renderMenuContent() {
 			);
 	}
 
-	// табы
 	tabs.addEventListener("click", (e) => {
 		const btn = e.target.closest(".menu-chip");
 		if (!btn) return;
@@ -119,10 +106,8 @@ function renderMenuContent() {
 		renderBatch(true);
 	});
 
-	// load more
 	moreBtn.addEventListener("click", () => renderBatch(false));
 
-	// открыть модалку по карточке
 	grid.addEventListener("click", (e) => {
 		const btn = e.target.closest(".menu-card_btn");
 		const cardEl = e.target.closest(".menu-card");
@@ -132,30 +117,25 @@ function renderMenuContent() {
 		if (btn && item) openMenuModal(item);
 	});
 
-	// init
 	setActive(current);
 	renderBatch(true);
-}
 
-/* =========================
-   Модалка (size + additives)
-   ========================= */
-const SIZES = [
-	{ key: "s", label: "S", extra: 0.0 },
-	{ key: "m", label: "M", extra: 0.5 },
-	{ key: "l", label: "L", extra: 1.0 },
-];
-const ADDS = [
-	{ key: "syrup", label: "Syrup", extra: 0.5 },
-	{ key: "whip", label: "Whipped cream", extra: 0.4 },
-	{ key: "oat", label: "Oat milk", extra: 0.6 },
-];
+	const SIZES = [
+		{ key: "s", label: "S", extra: 0.0 },
+		{ key: "m", label: "M", extra: 0.5 },
+		{ key: "l", label: "L", extra: 1.0 },
+	];
+	const ADDS = [
+		{ key: "syrup", label: "Syrup", extra: 0.5 },
+		{ key: "whip", label: "Whipped cream", extra: 0.4 },
+		{ key: "oat", label: "Oat milk", extra: 0.6 },
+	];
 
-function ensureMenuModal() {
-	if (document.getElementById("menu-modal")) return;
-	document.body.insertAdjacentHTML(
-		"beforeend",
-		`
+	function ensureMenuModal() {
+		if (document.getElementById("menu-modal")) return;
+		document.body.insertAdjacentHTML(
+			"beforeend",
+			`
     <div class="menu-modal" id="menu-modal" aria-hidden="true">
       <div class="menu-modal_backdrop" data-close></div>
       <div class="menu-modal_dialog" role="dialog" aria-modal="true">
@@ -195,265 +175,260 @@ function ensureMenuModal() {
       </div>
     </div>
   `
-	);
+		);
 
-	const modal = document.getElementById("menu-modal");
-	modal.addEventListener("click", (e) => {
-		if (e.target.matches("[data-close]") || e.target === modal)
-			closeMenuModal();
-	});
-	document.addEventListener("keydown", (e) => {
-		if (e.key === "Escape" && modal.classList.contains("is-open"))
-			closeMenuModal();
-	});
-}
+		const modal = document.getElementById("menu-modal");
+		modal.addEventListener("click", (e) => {
+			if (e.target.matches("[data-close]") || e.target === modal)
+				closeMenuModal();
+		});
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && modal.classList.contains("is-open"))
+				closeMenuModal();
+		});
+	}
 
-let basePrice = 0;
-function openMenuModal(item) {
-	const modal = document.getElementById("menu-modal");
-	const img = document.getElementById("modal-img");
-	const title = document.getElementById("modal-title");
-	const desc = document.getElementById("modal-desc");
-	const sizes = document.getElementById("modal-sizes");
-	const adds = document.getElementById("modal-adds");
+	let basePrice = 0;
+	function openMenuModal(item) {
+		const modal = document.getElementById("menu-modal");
+		const img = document.getElementById("modal-img");
+		const title = document.getElementById("modal-title");
+		const desc = document.getElementById("modal-desc");
+		const sizes = document.getElementById("modal-sizes");
+		const adds = document.getElementById("modal-adds");
 
-	img.src = item.img;
-	img.alt = item.title;
-	title.textContent = item.title;
-	desc.textContent = item.desc;
-	basePrice = item.price;
+		img.src = item.img;
+		img.alt = item.title;
+		title.textContent = item.title;
+		desc.textContent = item.desc;
+		basePrice = item.price;
 
-	sizes.innerHTML = SIZES.map(
-		(s, i) => `
+		sizes.innerHTML = SIZES.map(
+			(s, i) => `
     <label>
       <input type="radio" name="size" value="${s.key}" ${
-			i === 0 ? "checked" : ""
-		}>
+				i === 0 ? "checked" : ""
+			}>
       <span>${s.label}</span>
     </label>
   `
-	).join("");
+		).join("");
 
-	adds.innerHTML = ADDS.map(
-		(a) => `
+		adds.innerHTML = ADDS.map(
+			(a) => `
     <label>
       <input type="checkbox" name="add" value="${a.key}">
       <span>${a.label}</span>
     </label>
   `
-	).join("");
+		).join("");
 
-	sizes.onchange = recalcModalPrice;
-	adds.onchange = recalcModalPrice;
+		sizes.onchange = recalcModalPrice;
+		adds.onchange = recalcModalPrice;
 
-	recalcModalPrice();
-	modal.classList.add("is-open");
-	modal.setAttribute("aria-hidden", "false");
-	document.body.style.overflow = "hidden";
-}
-function closeMenuModal() {
-	const modal = document.getElementById("menu-modal");
-	modal.classList.remove("is-open");
-	modal.setAttribute("aria-hidden", "true");
-	document.body.style.overflow = "";
-}
-function recalcModalPrice() {
-	const sizes = document.getElementById("modal-sizes");
-	const adds = document.getElementById("modal-adds");
-	const total = document.getElementById("modal-total");
-
-	const sizeKey = sizes.querySelector('input[name="size"]:checked')?.value;
-	const sizeExtra = SIZES.find((s) => s.key === sizeKey)?.extra ?? 0;
-
-	let addsExtra = 0;
-	adds.querySelectorAll('input[name="add"]:checked').forEach((ch) => {
-		const a = ADDS.find((x) => x.key === ch.value);
-		if (a) addsExtra += a.extra;
-	});
-
-	const sum = basePrice + sizeExtra + addsExtra;
-	total.textContent = `$${sum.toFixed(2)}`;
-}
-
-/* =========================
-   Данные (как в репо), пути под твой /assets
-   ========================= */
-function getMenuData() {
-	let id = 1;
-	const coffee = [
-		{
-			img: "./assets/coffee-1.jpg",
-			title: "Irish coffee",
-			desc: "Classic blend of hot coffee, Irish whiskey and whipped cream.",
-			price: 4.5,
-		},
-		{
-			img: "./assets/coffee-2.jpg",
-			title: "Kahlua coffee",
-			desc: "Aromatic coffee with Kahlua liqueur and a touch of cream.",
-			price: 4.5,
-		},
-		{
-			img: "./assets/coffee-3.jpg",
-			title: "Cappuccino",
-			desc: "Espresso with hot milk and dense milk foam.",
-			price: 4.0,
-		},
-		{
-			img: "./assets/coffee-4.jpg",
-			title: "Caramel Macchiato",
-			desc: "Espresso with caramel, milk and velvety foam.",
-			price: 5.0,
-		},
-		{
-			img: "./assets/coffee-5.jpg",
-			title: "Espresso",
-			desc: "Strong classic shot with a rich crema.",
-			price: 3.5,
-		},
-		{
-			img: "./assets/coffee-6.jpg",
-			title: "Latte",
-			desc: "Soft espresso drink with lots of milk.",
-			price: 4.0,
-		},
-		{
-			img: "./assets/coffee-7.jpg",
-			title: "Mocha",
-			desc: "Chocolate, milk and espresso — gentle and sweet.",
-			price: 4.8,
-		},
-		{
-			img: "./assets/coffee-8.jpg",
-			title: "S’mores Frappuccino",
-			desc: "Espresso with brown sugar and cinnamon, finished with oat milk.",
-			price: 5.5,
-		},
-	].map((x) => ({ id: id++, ...x }));
-
-	const tea = [
-		{
-			img: "./assets/tea-1.jpg",
-			title: "Black tea",
-			desc: "Strong and brisk, served plain or with lemon.",
-			price: 3.0,
-		},
-		{
-			img: "./assets/tea-2.jpg",
-			title: "Green tea",
-			desc: "Light and grassy notes, refreshing and smooth.",
-			price: 3.2,
-		},
-		{
-			img: "./assets/tea-3.jpg",
-			title: "Herbal tea",
-			desc: "Caffeine-free blend of herbs and flowers.",
-			price: 3.2,
-		},
-		{
-			img: "./assets/tea-4.jpg",
-			title: "Matcha latte",
-			desc: "Creamy milk drink with premium matcha.",
-			price: 4.2,
-		},
-	].map((x) => ({ id: id++, ...x }));
-
-	const dessert = [
-		{
-			img: "./assets/dessert-1.jpg",
-			title: "Cheesecake",
-			desc: "Classic creamy cheesecake with delicate texture.",
-			price: 4.5,
-		},
-		{
-			img: "./assets/dessert-2.jpg",
-			title: "Chocolate muffin",
-			desc: "Rich cocoa muffin with soft center.",
-			price: 3.2,
-		},
-		{
-			img: "./assets/dessert-3.jpg",
-			title: "Croissant",
-			desc: "Flaky butter pastry baked fresh daily.",
-			price: 2.8,
-		},
-		{
-			img: "./assets/dessert-4.jpg",
-			title: "Lemon pie",
-			desc: "Tangy lemon curd in a crisp crust.",
-			price: 4.0,
-		},
-		{
-			img: "./assets/dessert-5.jpg",
-			title: "Tiramisu",
-			desc: "Coffee-soaked ladyfingers with mascarpone cream.",
-			price: 4.8,
-		},
-		{
-			img: "./assets/dessert-6.jpg",
-			title: "Macarons set",
-			desc: "Assorted almond cookies with airy ganache.",
-			price: 5.2,
-		},
-		{
-			img: "./assets/dessert-7.jpg",
-			title: "Cinnamon roll",
-			desc: "Soft roll with cinnamon swirl and glaze.",
-			price: 3.6,
-		},
-		{
-			img: "./assets/dessert-8.jpg",
-			title: "Blueberry cake",
-			desc: "Vanilla sponge with berries and cream.",
-			price: 4.4,
-		},
-	].map((x) => ({ id: id++, ...x }));
-
-	return { coffee, tea, dessert };
-}
-
-/* =========================
-   Бургер/шторка (как на первой), триггер справа, лого слева
-   ========================= */
-function initBurgerSheetOnlyTo1400() {
-	const mq = window.matchMedia("(max-width: 1400px)");
-	const burger = document.getElementById("burger");
-	const sheet = document.getElementById("mobile-menu");
-	if (!burger || !sheet) return;
-
-	function open() {
-		if (!mq.matches) return;
-		sheet.hidden = false;
-		requestAnimationFrame(() => sheet.classList.add("is-open"));
-		burger.setAttribute("aria-expanded", "true");
+		recalcModalPrice();
+		modal.classList.add("is-open");
+		modal.setAttribute("aria-hidden", "false");
 		document.body.style.overflow = "hidden";
 	}
-	function close() {
-		sheet.classList.remove("is-open");
-		burger.setAttribute("aria-expanded", "false");
+	function closeMenuModal() {
+		const modal = document.getElementById("menu-modal");
+		modal.classList.remove("is-open");
+		modal.setAttribute("aria-hidden", "true");
 		document.body.style.overflow = "";
-		setTimeout(() => {
-			sheet.hidden = true;
-		}, 220);
+	}
+	function recalcModalPrice() {
+		const sizes = document.getElementById("modal-sizes");
+		const adds = document.getElementById("modal-adds");
+		const total = document.getElementById("modal-total");
+
+		const sizeKey = sizes.querySelector('input[name="size"]:checked')?.value;
+		const sizeExtra = SIZES.find((s) => s.key === sizeKey)?.extra ?? 0;
+
+		let addsExtra = 0;
+		adds.querySelectorAll('input[name="add"]:checked').forEach((ch) => {
+			const a = ADDS.find((x) => x.key === ch.value);
+			if (a) addsExtra += a.extra;
+		});
+
+		const sum = basePrice + sizeExtra + addsExtra;
+		total.textContent = `$${sum.toFixed(2)}`;
 	}
 
-	burger.addEventListener("click", () => {
-		if (!mq.matches) return;
-		sheet.classList.contains("is-open") ? close() : open();
-	});
+	function getMenuData() {
+		let id = 1;
+		const coffee = [
+			{
+				img: "./assets/coffee-1.jpg",
+				title: "Irish coffee",
+				desc: "Classic blend of hot coffee, Irish whiskey and whipped cream.",
+				price: 4.5,
+			},
+			{
+				img: "./assets/coffee-2.jpg",
+				title: "Kahlua coffee",
+				desc: "Aromatic coffee with Kahlua liqueur and a touch of cream.",
+				price: 4.5,
+			},
+			{
+				img: "./assets/coffee-3.jpg",
+				title: "Cappuccino",
+				desc: "Espresso with hot milk and dense milk foam.",
+				price: 4.0,
+			},
+			{
+				img: "./assets/coffee-4.jpg",
+				title: "Caramel Macchiato",
+				desc: "Espresso with caramel, milk and velvety foam.",
+				price: 5.0,
+			},
+			{
+				img: "./assets/coffee-5.jpg",
+				title: "Espresso",
+				desc: "Strong classic shot with a rich crema.",
+				price: 3.5,
+			},
+			{
+				img: "./assets/coffee-6.jpg",
+				title: "Latte",
+				desc: "Soft espresso drink with lots of milk.",
+				price: 4.0,
+			},
+			{
+				img: "./assets/coffee-7.jpg",
+				title: "Mocha",
+				desc: "Chocolate, milk and espresso — gentle and sweet.",
+				price: 4.8,
+			},
+			{
+				img: "./assets/coffee-8.jpg",
+				title: "S’mores Frappuccino",
+				desc: "Espresso with brown sugar and cinnamon, finished with oat milk.",
+				price: 5.5,
+			},
+		].map((x) => ({ id: id++, ...x }));
 
-	sheet.addEventListener("click", (e) => {
-		if (e.target.matches("[data-close]") || e.target.closest("a")) close();
-	});
+		const tea = [
+			{
+				img: "./assets/tea-1.jpg",
+				title: "Black tea",
+				desc: "Strong and brisk, served plain or with lemon.",
+				price: 3.0,
+			},
+			{
+				img: "./assets/tea-2.jpg",
+				title: "Green tea",
+				desc: "Light and grassy notes, refreshing and smooth.",
+				price: 3.2,
+			},
+			{
+				img: "./assets/tea-3.jpg",
+				title: "Herbal tea",
+				desc: "Caffeine-free blend of herbs and flowers.",
+				price: 3.2,
+			},
+			{
+				img: "./assets/tea-4.jpg",
+				title: "Matcha latte",
+				desc: "Creamy milk drink with premium matcha.",
+				price: 4.2,
+			},
+		].map((x) => ({ id: id++, ...x }));
 
-	document.addEventListener("keydown", (e) => {
-		if (e.key === "Escape" && sheet.classList.contains("is-open")) close();
-	});
+		const dessert = [
+			{
+				img: "./assets/dessert-1.jpg",
+				title: "Cheesecake",
+				desc: "Classic creamy cheesecake with delicate texture.",
+				price: 4.5,
+			},
+			{
+				img: "./assets/dessert-2.jpg",
+				title: "Chocolate muffin",
+				desc: "Rich cocoa muffin with soft center.",
+				price: 3.2,
+			},
+			{
+				img: "./assets/dessert-3.jpg",
+				title: "Croissant",
+				desc: "Flaky butter pastry baked fresh daily.",
+				price: 2.8,
+			},
+			{
+				img: "./assets/dessert-4.jpg",
+				title: "Lemon pie",
+				desc: "Tangy lemon curd in a crisp crust.",
+				price: 4.0,
+			},
+			{
+				img: "./assets/dessert-5.jpg",
+				title: "Tiramisu",
+				desc: "Coffee-soaked ladyfingers with mascarpone cream.",
+				price: 4.8,
+			},
+			{
+				img: "./assets/dessert-6.jpg",
+				title: "Macarons set",
+				desc: "Assorted almond cookies with airy ganache.",
+				price: 5.2,
+			},
+			{
+				img: "./assets/dessert-7.jpg",
+				title: "Cinnamon roll",
+				desc: "Soft roll with cinnamon swirl and glaze.",
+				price: 3.6,
+			},
+			{
+				img: "./assets/dessert-8.jpg",
+				title: "Blueberry cake",
+				desc: "Vanilla sponge with berries and cream.",
+				price: 4.4,
+			},
+		].map((x) => ({ id: id++, ...x }));
 
-	const onChange = () => {
-		if (!mq.matches) close();
-	};
-	mq.addEventListener
-		? mq.addEventListener("change", onChange)
-		: window.addEventListener("resize", onChange);
+		return { coffee, tea, dessert };
+	}
+
+	function initBurgerSheetOnlyTo1400() {
+		const mq = window.matchMedia("(max-width: 1400px)");
+		const burger = document.getElementById("burger");
+		const sheet = document.getElementById("mobile-menu");
+		if (!burger || !sheet) return;
+
+		function open() {
+			if (!mq.matches) return;
+			sheet.hidden = false;
+			requestAnimationFrame(() => sheet.classList.add("is-open"));
+			burger.setAttribute("aria-expanded", "true");
+			document.body.style.overflow = "hidden";
+		}
+		function close() {
+			sheet.classList.remove("is-open");
+			burger.setAttribute("aria-expanded", "false");
+			document.body.style.overflow = "";
+			setTimeout(() => {
+				sheet.hidden = true;
+			}, 220);
+		}
+
+		burger.addEventListener("click", () => {
+			if (!mq.matches) return;
+			sheet.classList.contains("is-open") ? close() : open();
+		});
+
+		sheet.addEventListener("click", (e) => {
+			if (e.target.matches("[data-close]") || e.target.closest("a")) close();
+		});
+
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && sheet.classList.contains("is-open")) close();
+		});
+
+		const onChange = () => {
+			if (!mq.matches) close();
+		};
+		mq.addEventListener
+			? mq.addEventListener("change", onChange)
+			: window.addEventListener("resize", onChange);
+	}
 }

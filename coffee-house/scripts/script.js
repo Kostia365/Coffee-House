@@ -230,17 +230,15 @@ document.addEventListener("DOMContentLoaded", () => {
 		menu.classList.contains("is-open") ? closeMenu() : openMenu();
 	});
 
-	// закрытие по клику на любую ссылку или элемент с data-close
 	menu.addEventListener("click", (e) => {
 		if (e.target.matches("[data-close]") || e.target.closest("a")) closeMenu();
 	});
 
-	// ESC
+	
 	document.addEventListener("keydown", (e) => {
 		if (e.key === "Escape" && menu.classList.contains("is-open")) closeMenu();
 	});
 
-	// автозакрытие при расширении окна > 1400px
 	const onChange = () => {
 		if (!mq.matches) closeMenu();
 	};
