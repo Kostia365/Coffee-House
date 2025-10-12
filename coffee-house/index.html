@@ -9,6 +9,45 @@
 	<body>
 		<header>
 			<div class="navbar">
+				<button
+					class="burger"
+					id="burger"
+					aria-label="Open menu"
+					aria-controls="mobile-menu"
+					aria-expanded="false"
+				>
+					<img src="./assets/menu.svg" alt="" aria-hidden="true" />
+				</button>
+
+				<nav class="mobile-menu" id="mobile-menu" hidden>
+					<div class="mobile-top">
+						<img class="mobile-logo" src="./assets/logo.svg" alt="Resource" />
+						<button
+							class="mobile-close"
+							type="button"
+							data-close
+							aria-label="Close menu"
+						>
+							✕
+						</button>
+					</div>
+
+					<ul class="mobile-list">
+						<li>
+							<a class="mobile-link" href="#Favorite-coffee">Favorite coffee</a>
+						</li>
+						<li><a class="mobile-link" href="#About">About</a></li>
+						<li><a class="mobile-link" href="#Mobile-app">Mobile app</a></li>
+						<li><a class="mobile-link" href="#Contact-us">Contact us</a></li>
+						<li class="mobile-sep"></li>
+						<li>
+							<a class="mobile-link mobile-menu-link" href="./drinks.html">
+								Menu
+								<img src="./assets/coffee-cup.svg" alt="" aria-hidden="true" />
+							</a>
+						</li>
+					</ul>
+				</nav>
 				<div class="logo">
 					<img src="./assets/logo.svg" alt="logo" />
 				</div>
@@ -18,8 +57,8 @@
 					<a class="nav-link" href="#Mobile-app">Mobile app</a>
 					<a class="nav-link" href="#Contact-us">Contact us</a>
 				</div>
-				<a href=" " class="menu-link nav-link">
-					<span>menu</span>
+				<a href="./drinks.html" class="menu-link nav-link">
+					<span>Menu</span>
 					<img src="./assets/coffee-cup.svg" alt="" />
 				</a>
 			</div>
@@ -43,15 +82,134 @@
 		<main>
 			<div class="main-start text flex">
 				<div class="title-block">
-					<span class="Choose"
+					<span class="Choose" id="Favorite-coffee"
 						>Choose your <i class="Enjoy">favorite</i> coffee</span
 					>
 				</div>
-				<div class="slider" id="slider">
-					
+				<div class="slider flex" id="slider">
+					<button class="slide-left slider-button flex">
+						<img src="./assets/arrow-left.svg" alt="" />
+					</button>
+					<div class="main-part flex">
+						<img src="./assets/coffee-slider-1.png" alt="coffee1" />
+						<div class="drink-text flex">
+							<span class="title text">S’mores Frappuccino</span>
+							<span class="drink-desc te"
+								>This new drink takes an espresso and mixes it with brown sugar
+								and cinnamon before being topped with oat milk.</span
+							>
+							<span class="cost text">$5.50</span>
+						</div>
+						<div class="attraction"></div>
+					</div>
+					<button class="slide-right slider-button">
+						<img src="./assets/arrow-right.svg" alt="" />
+					</button>
+				</div>
+				<div class="photo-text-main">
+					<span class="grid-text text" id="About"
+						>Resource is <i class="Enjoy">the perfect and cozy place</i> where
+						you can enjoy a variety of hot beverages, relax, catch up with
+						friends, or get some work done.</span
+					>
+					<div class="main-grid">
+						<div class="photos">
+							<img
+								class="main-grid-img img-normal"
+								src="./assets/about-1.jpg"
+								alt=""
+							/>
+							<img
+								class="main-grid-img img-cut"
+								src="./assets/about-2.jpg"
+								alt=""
+							/>
+						</div>
+						<div class="photos">
+							<img
+								class="main-grid-img img-cut"
+								src="./assets/about-3.jpg"
+								alt=""
+							/>
+							<img
+								class="main-grid-img img-normal"
+								src="./assets/about-4.jpg"
+								alt=""
+							/>
+						</div>
+					</div>
+				</div>
+				<div class="app-phone">
+					<div class="phone-box">
+						<h2 class="phone-text text" id="Mobile-app">
+							<i class="Enjoy">Download</i> our apps to start ordering
+						</h2>
+						<span class="phone-text-j text"
+							>Download the Resource app today and experience the comfort of
+							ordering your favorite coffee from wherever you are</span
+						>
+
+						<div class="stores-buttons">
+							<button class="Istore">
+								<img src="./assets/apple.svg" alt="" />
+								<div class="store-desc">
+									<span class="avialable text">Available on the</span>
+									<span class="store-title text"><b>App Store</b></span>
+								</div>
+							</button>
+							<button class="Istore">
+								<img src="./assets/googleplay.svg" alt="" />
+								<div class="store-desc">
+									<span class="avialable text">Available on the</span>
+									<span class="store-title text"><b>Google Play</b></span>
+								</div>
+							</button>
+						</div>
+					</div>
+					<img src="./assets/mobile-screens.png" alt="" class="iPhone" />
 				</div>
 			</div>
 		</main>
-		<footer></footer>
+		<footer id="Contact-us">
+			<div class="footer-brown">
+				<div class="footer-text">
+					<span class="footer-desc text">
+						Sip, Savor, Smile. <i>It’s coffee time!</i>
+					</span>
+					<div class="footer-socials">
+						<button class="footer-socials-buttons">
+							<img src="./assets/twitter.svg" alt="" />
+						</button>
+						<button class="footer-socials-buttons">
+							<img src="./assets/instagram.svg" alt="" />
+						</button>
+						<button class="footer-socials-buttons">
+							<img src="./assets/facebook.svg" alt="" />
+						</button>
+					</div>
+				</div>
+				<div class="contact">
+					<span class="contact-us text">Contact us</span>
+					<div class="contact-data">
+						<span class="contact-data-text text"
+							><img src="./assets/pin-alt.svg" alt="" class="contact-img" />8558
+							Green Rd., LA</span
+						>
+						<span class="contact-data-text text"
+							><img src="./assets/phone.svg" alt="" class="contact-img" />+1
+							(603) 555-0123</span
+						>
+						<span class="contact-data-text text"
+							><img
+								src="./assets/clock.svg"
+								alt=""
+								class="contact-img"
+							/>Mon-Sat: 9:00 AM – 23:00 PM</span
+						>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<script type="module" src="./scripts/script.js"></script>
 	</body>
 </html>
