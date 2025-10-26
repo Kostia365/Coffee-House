@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>Coffee House</title>
 		<link rel="stylesheet" href="./styles/style.css" />
 	</head>
 	<body>
@@ -46,27 +46,50 @@
 								<img src="./assets/coffee-cup.svg" alt="" aria-hidden="true" />
 							</a>
 						</li>
+						<li>
+							<button id="sign-in-btn-mobile" class="mobile-link" type="button">
+								Sign In
+							</button>
+						</li>
+						<li>
+							<button id="sign-up-btn-mobile" class="mobile-link" type="button">
+								Sign Up
+							</button>
+						</li>
 					</ul>
 				</nav>
+
 				<div class="logo">
 					<img src="./assets/logo.svg" alt="logo" />
 				</div>
+
 				<div class="nav-buttons">
 					<a class="nav-link" href="#Favorite-coffee">Favorite coffee</a>
 					<a class="nav-link" href="#About">About</a>
 					<a class="nav-link" href="#Mobile-app">Mobile app</a>
 					<a class="nav-link" href="#Contact-us">Contact us</a>
 				</div>
-				<a href="./drinks.html" class="menu-link nav-link">
-					<span>Menu</span>
-					<img src="./assets/coffee-cup.svg" alt="" />
-				</a>
+
+				<div class="nav-actions">
+					<a href="./drinks.html" class="menu-link nav-link">
+						<span>Menu</span>
+						<img src="./assets/coffee-cup.svg" alt="" />
+					</a>
+					<button id="sign-in-btn" class="nav-link" type="button">
+						Sign In
+					</button>
+					<button id="sign-up-btn" class="nav-link" type="button">
+						Sign Up
+					</button>
+				</div>
 			</div>
+
 			<div class="preview">
 				<div class="test">
 					<div class="preview-text text">
-						<span>
-							<i class="Enjoy"> Enjoy</i> premium coffee at our charming cafe<br
+						<span
+							><i class="Enjoy"> Enjoy</i> premium coffee at our charming
+							cafe<br
 						/></span>
 					</div>
 					<span class="description text">
@@ -79,6 +102,7 @@
 				</div>
 			</div>
 		</header>
+
 		<main>
 			<div class="main-start text flex">
 				<div class="title-block">
@@ -86,6 +110,7 @@
 						>Choose your <i class="Enjoy">favorite</i> coffee</span
 					>
 				</div>
+				<div id="fav-loader" class="loader"></div>
 				<div class="slider flex" id="slider">
 					<button class="slide-left slider-button flex">
 						<img src="./assets/arrow-left.svg" alt="" />
@@ -106,12 +131,13 @@
 						<img src="./assets/arrow-right.svg" alt="" />
 					</button>
 				</div>
+
 				<div class="photo-text-main">
-					<span class="grid-text text" id="About"
-						>Resource is <i class="Enjoy">the perfect and cozy place</i> where
+					<span class="grid-text text" id="About">
+						Resource is <i class="Enjoy">the perfect and cozy place</i> where
 						you can enjoy a variety of hot beverages, relax, catch up with
-						friends, or get some work done.</span
-					>
+						friends, or get some work done.
+					</span>
 					<div class="main-grid">
 						<div class="photos">
 							<img
@@ -139,15 +165,16 @@
 						</div>
 					</div>
 				</div>
+
 				<div class="app-phone">
 					<div class="phone-box">
 						<h2 class="phone-text text" id="Mobile-app">
 							<i class="Enjoy">Download</i> our apps to start ordering
 						</h2>
-						<span class="phone-text-j text"
-							>Download the Resource app today and experience the comfort of
-							ordering your favorite coffee from wherever you are</span
-						>
+						<span class="phone-text-j text">
+							Download the Resource app today and experience the comfort of
+							ordering your favorite coffee from wherever you are
+						</span>
 
 						<div class="stores-buttons">
 							<button class="Istore">
@@ -170,12 +197,13 @@
 				</div>
 			</div>
 		</main>
+
 		<footer id="Contact-us">
 			<div class="footer-brown">
 				<div class="footer-text">
-					<span class="footer-desc text">
-						Sip, Savor, Smile. <i>It’s coffee time!</i>
-					</span>
+					<span class="footer-desc text"
+						>Sip, Savor, Smile. <i>It’s coffee time!</i></span
+					>
 					<div class="footer-socials">
 						<button class="footer-socials-buttons">
 							<img src="./assets/twitter.svg" alt="" />
@@ -210,6 +238,96 @@
 				</div>
 			</div>
 		</footer>
-		<script type="module" src="./scripts/script.js"></script>
+
+		<div class="login-modal" id="login-modal" aria-hidden="true">
+			<div class="login-modal_backdrop" data-close></div>
+			<div class="login-modal_dialog" role="dialog" aria-modal="true">
+				<button class="login-modal_close" data-close aria-label="Close">
+					✕
+				</button>
+				<h2 class="login-modal_title">Sign In</h2>
+				<form id="signin-form" class="login-form" novalidate>
+					<label class="field">
+						<span>Login</span>
+						<input
+							type="text"
+							id="login"
+							name="login"
+							autocomplete="username"
+						/>
+						<p class="error-msg" id="login-error"></p>
+					</label>
+					<label class="field">
+						<span>Password</span>
+						<input
+							type="password"
+							id="password"
+							name="password"
+							autocomplete="current-password"
+						/>
+						<p class="error-msg" id="password-error"></p>
+					</label>
+					<button type="submit" id="signin-btn" disabled>Sign In</button>
+					<p class="server-error" id="server-error"></p>
+				</form>
+			</div>
+		</div>
+
+		<div class="login-modal" id="register-modal" aria-hidden="true">
+			<div class="login-modal_backdrop" data-close></div>
+			<div class="login-modal_dialog" role="dialog" aria-modal="true">
+				<button class="login-modal_close" data-close aria-label="Close">
+					✕
+				</button>
+				<h2 class="login-modal_title">Sign Up</h2>
+				<form id="signup-form" class="login-form" novalidate>
+					<label class="field">
+						<span>Login</span>
+						<input type="text" id="r-login" autocomplete="username" />
+						<p class="error-msg" id="r-login-error"></p>
+					</label>
+					<label class="field">
+						<span>Password</span>
+						<input
+							type="password"
+							id="r-password"
+							autocomplete="new-password"
+						/>
+						<p class="error-msg" id="r-password-error"></p>
+					</label>
+					<label class="field">
+						<span>Confirm Password</span>
+						<input type="password" id="r-confirm" autocomplete="new-password" />
+						<p class="error-msg" id="r-confirm-error"></p>
+					</label>
+					<label class="field">
+						<span>City</span>
+						<select id="r-city"></select>
+						<p class="error-msg" id="r-city-error"></p>
+					</label>
+					<label class="field">
+						<span>Street</span>
+						<select id="r-street"></select>
+						<p class="error-msg" id="r-street-error"></p>
+					</label>
+					<label class="field">
+						<span>House number</span>
+						<input type="number" id="r-house" min="2" />
+						<p class="error-msg" id="r-house-error"></p>
+					</label>
+					<fieldset class="field">
+						<legend>Payment method</legend>
+						<label><input type="radio" name="r-pay" value="cash" /> Cash</label>
+						<label><input type="radio" name="r-pay" value="card" /> Card</label>
+						<p class="error-msg" id="r-pay-error"></p>
+					</fieldset>
+					<button type="submit" id="signup-btn" disabled>Register</button>
+					<p class="server-error" id="r-server-error"></p>
+				</form>
+			</div>
+		</div>
+		<script type="module" src="/scripts/burger.ts"></script>
+		<script type="module" src="/scripts/home.ts"></script>
+		<script type="module" src="/scripts/authInit.ts"></script>
 	</body>
 </html>

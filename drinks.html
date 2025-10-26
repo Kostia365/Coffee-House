@@ -27,7 +27,7 @@
 					<a class="nav-link" href="./index.html#Contact-us">Contact us</a>
 				</nav>
 
-				<a href="./menu.html" class="menu-link nav-link">
+				<a href="./drinks.html" class="menu-link nav-link">
 					<span>Menu</span>
 					<img src="./assets/coffee-cup.svg" alt="" />
 				</a>
@@ -63,7 +63,7 @@
 					</li>
 					<li class="mobile-sep"></li>
 					<li>
-						<a class="mobile-link mobile-menu-link" href="./menu.html">
+						<a class="mobile-link mobile-menu-link" href="./drinks.html">
 							Menu
 							<img src="./assets/coffee-cup.svg" alt="" aria-hidden="true" />
 						</a>
@@ -72,7 +72,22 @@
 			</div>
 		</header>
 
-		<main id="page-root" class="text" style="min-height: 50vh"></main>
+		<main id="page-root" class="text" style="min-height: 50vh">
+			<div class="menu-section">
+				<h1 class="menu-title">Our Menu</h1>
+				<div class="menu-tabs" id="menu-tabs">
+					<button class="menu-chip is-active" data-filter="coffee">
+						Coffee
+					</button>
+					<button class="menu-chip" data-filter="tea">Tea</button>
+					<button class="menu-chip" data-filter="dessert">Dessert</button>
+				</div>
+				<div class="menu-grid" id="menu-grid"></div>
+				<button class="menu-more-btn" id="menu-more-btn" style="display: none">
+					Load More
+				</button>
+			</div>
+		</main>
 
 		<footer id="Contact-us">
 			<div class="footer-brown">
@@ -112,6 +127,19 @@
 				</div>
 			</div>
 		</footer>
-		<script src="./scripts/script2.js"></script>
+
+		<!-- Product Modal -->
+		<div class="product-modal" id="product-modal" aria-hidden="true">
+			<div class="product-modal_backdrop" data-close></div>
+			<div class="product-modal_dialog" role="dialog" aria-modal="true">
+				<button class="product-modal_close" data-close aria-label="Close">
+					✕
+				</button>
+				<div class="product-modal_content"></div>
+			</div>
+		</div>
+
+		<script type="module" src="./scripts/menu.ts"></script>
+		<script type="module" src="./scripts/productModal.ts"></script>
 	</body>
 </html>
